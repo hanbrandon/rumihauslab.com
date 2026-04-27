@@ -1,5 +1,7 @@
 'use client';
 
+export const dynamic = 'force-dynamic';
+
 import { useState, useEffect } from 'react';
 import { databases, storage, client } from '../../../lib/appwrite';
 import { ID, Query, Permission, Role } from 'appwrite';
