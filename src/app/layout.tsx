@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import '../styles/globals.css';
 
 export const metadata = {
+  metadataBase: new URL('https://rumihauslab.com'),
   title: 'RumiHaus Lab | Premium Shoe Cleaning & Care',
   description:
     'Expert shoe and sneaker cleaning services in Los Angeles and Orange County. Quality care and deep cleaning for all your favorite footwear.',
