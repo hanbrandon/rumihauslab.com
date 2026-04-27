@@ -19,6 +19,7 @@ const Hero = () => {
             blurDataURL="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8/5+hHgAHggJ/PchI7wAAAABJRU5ErkJggg=="
             fill
             priority
+            fetchPriority="high"
             className="object-cover object-center"
           />
         </div>
@@ -30,6 +31,7 @@ const Hero = () => {
             blurDataURL="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8/5+hHgAHggJ/PchI7wAAAABJRU5ErkJggg=="
             fill
             priority
+            fetchPriority="high"
             className="object-cover object-center lg:object-right"
           />
         </div>
