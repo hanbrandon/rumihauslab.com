@@ -3,10 +3,8 @@ import { Client, Account, Databases, Storage } from 'appwrite';
 const client = new Client();
 
 // Placeholder values - to be updated in .env
-const endpoint = (
-  process.env.NEXT_PUBLIC_APPWRITE_ENDPOINT || 'https://cloud.appwrite.io/v1'
-).trim();
-const cleanedEndpoint = endpoint.replace(/^["']|["']$/g, '');
+const rawEndpoint = process.env.NEXT_PUBLIC_APPWRITE_ENDPOINT || 'https://cloud.appwrite.io/v1';
+const cleanedEndpoint = rawEndpoint.trim().replace(/^["'\\\s]+|["'\\\s]+$/g, '');
 
 client.setEndpoint(cleanedEndpoint).setProject(process.env.NEXT_PUBLIC_APPWRITE_PROJECT_ID || '');
 
