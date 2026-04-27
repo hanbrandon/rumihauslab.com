@@ -237,7 +237,7 @@ const AdminLocations = () => {
             <div className="p-12 text-center">
               <Loader2 className="animate-spin text-pure-blue mx-auto mb-4" size={32} />
               <div className="text-[10px] font-black text-slate-300 uppercase tracking-widest">
-                Syncing Stations...
+                Loading...
               </div>
             </div>
           ) : (
@@ -316,7 +316,7 @@ const AdminLocations = () => {
                   <td colSpan={4} className="px-8 py-20 text-center">
                     <Loader2 className="animate-spin text-pure-blue mx-auto mb-4" size={32} />
                     <div className="text-xs font-black text-slate-300 uppercase tracking-widest">
-                      Synchronizing Database...
+                      Loading...
                     </div>
                   </td>
                 </tr>
@@ -403,7 +403,7 @@ const AdminLocations = () => {
             >
               <div className="p-6 md:p-10 border-b border-slate-50 flex items-center justify-between">
                 <h2 className="text-2xl font-black text-slate-900 uppercase tracking-tight">
-                  {editingStation ? 'Edit Station' : 'New Laboratory Node'}
+                  {editingStation ? 'Edit Station' : 'New Station'}
                 </h2>
                 <button
                   onClick={() => setIsModalOpen(false)}
@@ -485,7 +485,7 @@ const AdminLocations = () => {
                         className="cursor-pointer w-full flex items-center justify-between bg-slate-50 rounded-3xl py-4 px-6 text-xs font-black text-slate-400 border-2 border-dashed border-slate-200 hover:border-pure-blue hover:text-pure-blue transition-all"
                       >
                         {uploading
-                          ? 'Processing File...'
+                          ? 'Uploading...'
                           : formData.imageUrl
                             ? 'Image Ready'
                             : 'Choose File'}

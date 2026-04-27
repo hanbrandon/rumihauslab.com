@@ -186,7 +186,7 @@ const LocationsPage = () => {
               <div className="flex flex-col items-center py-20">
                 <Loader2 className="animate-spin text-pure-blue mb-4" size={40} />
                 <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">
-                  Synchronizing Nodes...
+                  Loading...
                 </p>
               </div>
             ) : filteredStations.length > 0 ? (
