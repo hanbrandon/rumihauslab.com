@@ -4,21 +4,35 @@ import { motion } from 'motion/react';
 import { Sparkles, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 
+import Image from 'next/image';
+
 const Hero = () => {
   return (
     <section className="relative min-h-screen md:min-h-[85vh] w-full flex items-start md:items-center bg-white pt-36 md:pt-20 overflow-hidden">
       {/* Full Background Image - Responsive */}
       <div className="absolute inset-0 z-0">
-        <img
-          src="/hero-mobile.png"
-          alt="Premium Sneaker Care Mobile"
-          className="md:hidden h-full w-full object-cover object-center"
-        />
-        <img
-          src="/hero-desktop.png"
-          alt="Premium Sneaker Care Desktop"
-          className="hidden md:block h-full w-full object-cover object-center lg:object-right"
-        />
+        <div className="md:hidden relative h-full w-full">
+          <Image
+            src="/hero-mobile.png"
+            alt="Premium Sneaker Care Mobile"
+            placeholder="blur"
+            blurDataURL="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8/5+hHgAHggJ/PchI7wAAAABJRU5ErkJggg=="
+            fill
+            priority
+            className="object-cover object-center"
+          />
+        </div>
+        <div className="hidden md:block relative h-full w-full">
+          <Image
+            src="/hero-desktop.png"
+            alt="Premium Sneaker Care Desktop"
+            placeholder="blur"
+            blurDataURL="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8/5+hHgAHggJ/PchI7wAAAABJRU5ErkJggg=="
+            fill
+            priority
+            className="object-cover object-center lg:object-right"
+          />
+        </div>
         {/* Adjusted gradient for better contrast on both versions */}
         <div className="absolute inset-0 bg-linear-to-r from-white/90 via-white/50 to-transparent lg:from-white/70" />
       </div>

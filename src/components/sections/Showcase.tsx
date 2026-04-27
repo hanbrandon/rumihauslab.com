@@ -3,6 +3,8 @@
 import { motion } from 'motion/react';
 import { Plus } from 'lucide-react';
 
+import Image from 'next/image';
+
 const Showcase = () => {
   return (
     <section className="relative bg-white py-12 md:py-40 overflow-hidden">
@@ -31,11 +33,13 @@ const Showcase = () => {
               viewport={{ once: true }}
               className="relative aspect-square overflow-hidden rounded-4xl bg-blue-50/30 soft-shadow border border-blue-50"
             >
-              <div className="h-full w-full overflow-hidden rounded-[2.5rem]">
-                <img
+              <div className="relative h-full w-full overflow-hidden rounded-[2.5rem]">
+                <Image
                   src="/showcase.png"
                   alt="Transformation Results"
-                  className="h-full w-full object-cover  transition-all duration-1000"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 58vw"
+                  className="object-cover transition-all duration-1000"
                 />
               </div>
             </motion.div>
@@ -56,7 +60,7 @@ const Showcase = () => {
                   <div className="text-4xl font-black text-slate-900 tracking-tighter">
                     99<span className="text-pure-blue">.9%</span>
                   </div>
-                  <div className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-300 mt-2">
+                  <div className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500 mt-2">
                     Organic Purity
                   </div>
                 </div>
@@ -64,7 +68,7 @@ const Showcase = () => {
                   <div className="text-4xl font-black text-slate-900 tracking-tighter">
                     03<span className="text-pure-blue">d</span>
                   </div>
-                  <div className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-300 mt-2">
+                  <div className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500 mt-2">
                     Max Wait Time
                   </div>
                 </div>

@@ -26,6 +26,8 @@ const steps = [
   },
 ];
 
+import Image from 'next/image';
+
 const HowItWorks = () => {
   return (
     <section id="process" className="bg-clean-gray py-12 md:py-48 relative overflow-hidden">
@@ -44,7 +46,7 @@ const HowItWorks = () => {
           </motion.div>
           <h2 className="font-display text-5xl md:text-[6vw] font-black tracking-tighter text-slate-900 leading-none">
             HOW IT <br />
-            <span className="text-pure-blue italic opacity-70">WORKS.</span>
+            <span className="text-pure-blue italic">WORKS.</span>
           </h2>
         </div>
 
@@ -83,11 +85,13 @@ const HowItWorks = () => {
           transition={{ duration: 1 }}
           className="mt-12 md:mt-32 relative mx-auto w-full aspect-21/9 overflow-hidden rounded-4xl soft-shadow p-2 bg-blue-50/50"
         >
-          <div className="h-full w-full overflow-hidden rounded-[2.5rem]">
-            <img
+          <div className="relative h-full w-full overflow-hidden rounded-[2.5rem]">
+            <Image
               src="/process.png"
               alt="Seamless Sneaker Care"
-              className="w-full h-full object-cover"
+              fill
+              sizes="100vw"
+              className="object-cover"
             />
             <div className="absolute inset-0 bg-blue-100 opacity-20 mix-blend-multiply" />
           </div>

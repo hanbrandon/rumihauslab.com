@@ -20,10 +20,10 @@ const Footer = () => {
 
           <div className="md:col-span-4 flex justify-center gap-6 md:gap-10">
             <div className="flex flex-col gap-2 md:gap-6 items-center md:items-start text-center">
-              <div className="hidden md:block text-[10px] font-black uppercase tracking-[0.3em] text-slate-300">
+              <div className="hidden md:block text-[10px] font-black uppercase tracking-[0.3em] text-slate-500">
                 Contact Information
               </div>
-              <ul className="flex flex-col md:flex-col gap-2 md:space-y-4 text-[11px] md:text-sm font-bold text-slate-600">
+              <ul className="flex flex-col md:flex-col gap-2 md:space-y-4 text-[11px] md:text-sm font-bold text-slate-700">
                 <li className="flex items-center gap-2 group/item">
                   <Phone size={14} className="text-pure-blue" />
                   <a href="tel:714-732-1810" className="hover:text-pure-blue transition-colors">
@@ -49,11 +49,16 @@ const Footer = () => {
 
           <div className="md:col-span-4 flex flex-col items-center md:items-end gap-10">
             <div className="flex gap-4">
-              {[Instagram, Twitter, Facebook].map((Icon, i) => (
+              {[
+                { Icon: Instagram, label: 'Instagram' },
+                { Icon: Twitter, label: 'Twitter' },
+                { Icon: Facebook, label: 'Facebook' },
+              ].map(({ Icon, label }, i) => (
                 <Link
                   key={i}
                   href="#"
-                  className="flex h-10 w-10 md:h-12 md:w-12 items-center justify-center rounded-xl bg-white border border-slate-200 text-slate-400 hover:bg-pure-blue hover:text-white transition-all shadow-sm"
+                  aria-label={label}
+                  className="flex h-10 w-10 md:h-12 md:w-12 items-center justify-center rounded-xl bg-white border border-slate-200 text-slate-500 hover:bg-pure-blue hover:text-white transition-all shadow-sm"
                 >
                   <Icon size={18} />
                 </Link>
@@ -63,11 +68,11 @@ const Footer = () => {
         </div>
 
         <div className="mt-8 md:mt-24 border-t border-slate-200 pt-6 md:pt-12 flex flex-col md:flex-row items-center justify-between gap-4 md:gap-8">
-          <div className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-slate-400">
+          <div className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-slate-500">
             © 2026 RumiHaus <span className="text-pure-blue">Lab.</span>
           </div>
 
-          <div className="flex gap-6 md:gap-10 text-[9px] md:text-[10px] font-black uppercase tracking-widest text-slate-400">
+          <div className="flex gap-6 md:gap-10 text-[9px] md:text-[10px] font-black uppercase tracking-widest text-slate-500">
             <Link href="/terms" className="hover:text-pure-blue transition-colors">
               Terms
             </Link>
@@ -76,13 +81,13 @@ const Footer = () => {
             </Link>
           </div>
 
-          <div className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-slate-400">
+          <div className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-slate-500">
             developed by{' '}
             <a
               href="https://gawoori.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-slate-600 hover:text-pure-blue"
+              className="text-slate-700 hover:text-pure-blue font-bold"
             >
               GAWOORI.COM
             </a>
