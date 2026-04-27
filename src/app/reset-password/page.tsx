@@ -1,7 +1,5 @@
 'use client';
 
-export const dynamic = 'force-dynamic';
-
 import { useState, Suspense } from 'react';
 import { motion } from 'motion/react';
 import { account } from '../../lib/appwrite';

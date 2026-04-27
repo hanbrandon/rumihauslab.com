@@ -1,7 +1,5 @@
 'use client';
 
-export const dynamic = 'force-dynamic';
-
 import { useState, useMemo, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
@@ -97,7 +95,7 @@ const LocationsPage = () => {
                       placeholder="Search neighborhood..."
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
-                      className="w-full h-12 md:h-16 bg-transparent pl-12 md:pl-16 pr-4 md:pr-8 text-sm md:text-lg font-bold text-slate-900 outline-none placeholder:text-slate-300"
+                      className="w-full h-14 md:h-16 bg-transparent pl-12 md:pl-16 pr-4 md:pr-8 text-base md:text-lg font-bold text-slate-900 outline-none placeholder:text-slate-400"
                     />
                   </div>
 

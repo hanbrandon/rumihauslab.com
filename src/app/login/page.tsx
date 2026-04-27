@@ -1,7 +1,5 @@
 'use client';
 
-export const dynamic = 'force-dynamic';
-
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { account } from '../../lib/appwrite';
@@ -81,7 +79,7 @@ const LoginPage = () => {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="e.g. name@company.la"
-              className="w-full bg-slate-50 border-2 border-slate-100 rounded-2xl py-4 px-6 text-sm font-bold text-slate-900 outline-none focus:border-pure-blue focus:bg-white transition-all"
+              className="w-full bg-slate-50 border-2 border-slate-100 rounded-2xl py-4 px-6 text-base font-bold text-slate-900 outline-none focus:border-pure-blue focus:bg-white transition-all"
             />
           </div>
 
@@ -104,7 +102,7 @@ const LoginPage = () => {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full bg-slate-50 border-2 border-slate-100 rounded-2xl py-4 px-6 text-sm font-bold text-slate-900 outline-none focus:border-pure-blue focus:bg-white transition-all pr-14"
+                className="w-full bg-slate-50 border-2 border-slate-100 rounded-2xl py-4 px-6 text-base font-bold text-slate-900 outline-none focus:border-pure-blue focus:bg-white transition-all pr-14"
               />
               <button
                 type="button"

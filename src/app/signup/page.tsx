@@ -1,7 +1,5 @@
 'use client';
 
-export const dynamic = 'force-dynamic';
-
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { account, databases } from '../../lib/appwrite';
@@ -138,7 +136,7 @@ const SignupPage = () => {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Enter your name"
-                className="w-full bg-slate-50 border-2 border-slate-100 rounded-2xl py-4 px-6 text-sm font-bold text-slate-900 outline-none focus:border-pure-blue focus:bg-white transition-all font-sans"
+                className="w-full bg-slate-50 border-2 border-slate-100 rounded-2xl py-4 px-6 text-base font-bold text-slate-900 outline-none focus:border-pure-blue focus:bg-white transition-all font-sans"
               />
             </div>
 
@@ -152,7 +150,7 @@ const SignupPage = () => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="example@company.com"
-                className="w-full bg-slate-50 border-2 border-slate-100 rounded-2xl py-4 px-6 text-sm font-bold text-slate-900 outline-none focus:border-pure-blue focus:bg-white transition-all font-sans"
+                className="w-full bg-slate-50 border-2 border-slate-100 rounded-2xl py-4 px-6 text-base font-bold text-slate-900 outline-none focus:border-pure-blue focus:bg-white transition-all font-sans"
               />
             </div>
 
@@ -167,7 +165,7 @@ const SignupPage = () => {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="At least 8 characters"
-                  className="w-full bg-slate-50 border-2 border-slate-100 rounded-2xl py-4 px-6 text-sm font-bold text-slate-900 outline-none focus:border-pure-blue focus:bg-white transition-all pr-14 font-sans"
+                  className="w-full bg-slate-50 border-2 border-slate-100 rounded-2xl py-4 px-6 text-base font-bold text-slate-900 outline-none focus:border-pure-blue focus:bg-white transition-all pr-14 font-sans"
                 />
                 <button
                   type="button"
@@ -189,7 +187,7 @@ const SignupPage = () => {
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 placeholder="Repeat your password"
-                className="w-full bg-slate-50 border-2 border-slate-100 rounded-2xl py-4 px-6 text-sm font-bold text-slate-900 outline-none focus:border-pure-blue focus:bg-white transition-all font-sans"
+                className="w-full bg-slate-50 border-2 border-slate-100 rounded-2xl py-4 px-6 text-base font-bold text-slate-900 outline-none focus:border-pure-blue focus:bg-white transition-all font-sans"
               />
             </div>
 
@@ -212,7 +210,7 @@ const SignupPage = () => {
                 value={adminPasscode}
                 onChange={(e) => setAdminPasscode(e.target.value)}
                 placeholder="Enter secure passcode"
-                className="w-full bg-blue-50/50 border-2 border-blue-100 rounded-2xl py-4 px-6 text-sm font-bold text-slate-900 outline-none focus:border-pure-blue focus:bg-white transition-all font-sans"
+                className="w-full bg-blue-50/50 border-2 border-blue-100 rounded-2xl py-4 px-6 text-base font-bold text-slate-900 outline-none focus:border-pure-blue focus:bg-white transition-all font-sans"
               />
             </div>
           </div>
