@@ -56,6 +56,16 @@ const AdminLocations = () => {
   });
   const [uploading, setUploading] = useState(false);
 
+  const formatPhoneNumber = (phone: string) => {
+    if (!phone) return '';
+    const cleaned = phone.replace(/\D/g, '');
+    const match = cleaned.match(/^(\d{3})(\d{3})(\d{4})$/);
+    if (match) {
+      return `(${match[1]}) ${match[2]}-${match[3]}`;
+    }
+    return phone;
+  };
+
   useEffect(() => {
     fetchStations();
   }, []);
@@ -106,11 +116,20 @@ const AdminLocations = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    // Sanitize phone number to digits only (should be 10 digits)
+    const sanitizedPhone = formData.phone.replace(/\D/g, '');
+
+    if (sanitizedPhone.length !== 10) {
+      alert('Invalid Phone Number. Please enter exactly 10 digits (e.g., 7147321810).');
+      return;
+    }
+
     setLoading(true);
     try {
       // Auto-fetch coordinates before saving
       const coords = await getCoordinates(formData.address);
-      const finalData = { ...formData, ...coords };
+      const finalData = { ...formData, phone: sanitizedPhone, ...coords };
 
       if (editingStation) {
         await databases.updateDocument(DatabaseID, CollectionID, editingStation.$id, finalData);
@@ -252,7 +271,7 @@ const AdminLocations = () => {
                 <div className="bg-slate-50/50 rounded-2xl p-4 space-y-2">
                   <div className="flex items-center gap-3 text-[11px] font-bold text-slate-500">
                     <Phone size={14} className="text-slate-300" />
-                    {station.phone}
+                    {formatPhoneNumber(station.phone)}
                   </div>
                   <div className="flex items-start gap-3 text-[10px] font-medium text-slate-400">
                     <MapPin size={14} className="text-slate-300 shrink-0" />
@@ -334,7 +353,7 @@ const AdminLocations = () => {
                       <div className="flex flex-col gap-1 text-xs font-bold text-slate-500">
                         <div className="flex items-center gap-2">
                           <Phone size={14} className="text-slate-300" />
-                          {station.phone}
+                          {formatPhoneNumber(station.phone)}
                         </div>
                         <div className="truncate max-w-50 text-[11px] text-slate-400">
                           {station.address}
@@ -447,7 +466,7 @@ const AdminLocations = () => {
                       required
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      className="w-full bg-slate-50 border-2 border-transparent rounded-3xl py-4 px-6 text-sm font-bold text-slate-900 outline-none focus:border-pure-blue"
+                      className="w-full bg-slate-50 border-2 border-transparent rounded-3xl py-4 px-6 text-base font-bold text-slate-900 outline-none focus:border-pure-blue"
                     />
                   </div>
                   <div className="space-y-2">

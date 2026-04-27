@@ -46,6 +46,39 @@ const LocationsPage = () => {
     fetchStations();
   }, []);
 
+  const formatPhoneNumber = (phone: string) => {
+    if (!phone) return '';
+    const cleaned = phone.replace(/\D/g, '');
+
+    // 10 digits: (714) 732-1810
+    if (cleaned.length === 10) {
+      return `(${cleaned.slice(0, 3)}) ${cleaned.slice(3, 6)}-${cleaned.slice(6)}`;
+    }
+    // 7 digits: 732-1810
+    if (cleaned.length === 7) {
+      return `${cleaned.slice(0, 3)}-${cleaned.slice(3)}`;
+    }
+    // Other lengths: Just add hyphens progressively
+    if (cleaned.length > 0) {
+      const parts = [];
+      if (cleaned.length > 3) parts.push(cleaned.slice(0, 3));
+      if (cleaned.length > 6) {
+        parts.push(cleaned.slice(3, 6));
+        parts.push(cleaned.slice(6));
+      } else if (cleaned.length > 3) {
+        parts.push(cleaned.slice(3));
+      } else {
+        parts.push(cleaned);
+      }
+      return parts.length > 1 ? parts.join('-') : cleaned;
+    }
+    return phone;
+  };
+
+  const getGoogleMapsUrl = (address: string) => {
+    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
+  };
+
   const filteredStations = useMemo(() => {
     return stations
       .filter((station) => {
@@ -186,20 +219,28 @@ const LocationsPage = () => {
                           {station.name}
                         </h3>
                         <div className="flex flex-col items-start space-y-2 md:space-y-4 text-[11px] md:text-[15px] font-bold text-slate-400">
-                          <div className="flex items-center gap-2 md:gap-4">
-                            <div className="flex h-7 w-7 md:h-10 md:w-10 shrink-0 items-center justify-center rounded-lg md:rounded-xl bg-blue-50/50 text-pure-blue">
+                          <a
+                            href={`tel:${station.phone}`}
+                            className="flex items-center gap-2 md:gap-4 hover:text-pure-blue transition-colors group/link"
+                          >
+                            <div className="flex h-7 w-7 md:h-10 md:w-10 shrink-0 items-center justify-center rounded-lg md:rounded-xl bg-blue-50/50 text-pure-blue group-hover/link:bg-pure-blue group-hover/link:text-white transition-all">
                               <Phone size={12} className="md:w-4 md:h-4" />
                             </div>
-                            <span className="truncate">{station.phone}</span>
-                          </div>
-                          <div className="flex items-center gap-2 md:gap-4">
-                            <div className="flex h-7 w-7 md:h-10 md:w-10 shrink-0 items-center justify-center rounded-lg md:rounded-xl bg-blue-50/50 text-pure-blue">
+                            <span className="truncate">{formatPhoneNumber(station.phone)}</span>
+                          </a>
+                          <a
+                            href={getGoogleMapsUrl(station.address)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center gap-2 md:gap-4 hover:text-pure-blue transition-colors group/link"
+                          >
+                            <div className="flex h-7 w-7 md:h-10 md:w-10 shrink-0 items-center justify-center rounded-lg md:rounded-xl bg-blue-50/50 text-pure-blue group-hover/link:bg-pure-blue group-hover/link:text-white transition-all">
                               <MapPin size={12} className="md:w-4 md:h-4" />
                             </div>
                             <span className="leading-tight line-clamp-2 md:line-clamp-none">
                               {station.address}
                             </span>
-                          </div>
+                          </a>
                         </div>
                       </div>
                     </div>

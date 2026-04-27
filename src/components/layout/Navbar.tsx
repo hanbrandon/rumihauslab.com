@@ -34,7 +34,7 @@ const Navbar = () => {
               <span>RumiHaus</span>
               <span className="text-pure-blue md:ml-2">Lab.</span>
             </span>
-            <span className="mt-1 text-[8px] font-black uppercase tracking-[0.2em] text-slate-400 leading-none hidden md:block">
+            <span className="mt-1 text-[8px] font-black uppercase tracking-[0.04em] text-slate-400 leading-none hidden md:block">
               Professional Cleaning & Restoration
             </span>
           </div>
