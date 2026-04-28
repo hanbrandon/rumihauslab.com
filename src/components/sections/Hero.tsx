@@ -8,7 +8,7 @@ import Image from 'next/image';
 
 const Hero = () => {
   return (
-    <section className="relative min-h-screen md:min-h-[85vh] w-full flex items-start md:items-center bg-white pt-36 md:pt-20 overflow-hidden">
+    <section className="relative min-h-[100dvh] w-full flex items-center bg-white pt-32 pb-16 md:pt-40 md:pb-32 overflow-hidden">
       {/* Full Background Image - Responsive */}
       <div className="absolute inset-0 z-0">
         <div className="md:hidden relative h-full w-full">
@@ -55,7 +55,7 @@ const Hero = () => {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-            className="mb-8 md:mb-10 font-display font-black leading-[0.9] tracking-tighter text-slate-900 text-center md:text-left drop-shadow-sm uppercase"
+            className="mb-8 md:mb-10 font-display font-black leading-[0.95] tracking-tighter text-slate-900 text-center md:text-left drop-shadow-sm uppercase"
           >
             <span className="md:hidden text-[14vw]">
               Beyond <br />
