@@ -95,8 +95,38 @@ const LocationsPage = () => {
       .sort((a, b) => (a.name || '').localeCompare(b.name || ''));
   }, [searchQuery, selectedLocation, stations]);
 
+  const locationsSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    '@id': 'https://rumihauslab.com/locations#page',
+    name: 'Shoe Cleaning Service Locations in Los Angeles and Orange County',
+    description:
+      'Find professional shoe and sneaker cleaning service locations in Los Angeles County and Orange County.',
+    url: 'https://rumihauslab.com/locations',
+    mainEntity: {
+      '@type': 'ItemList',
+      name: 'RumiHaus Lab service locations',
+      itemListElement: filteredStations.map((station, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        item: {
+          '@type': 'LocalBusiness',
+          name: station.name,
+          telephone: station.phone,
+          address: station.address,
+          areaServed: station.location,
+          image: station.imageUrl,
+        },
+      })),
+    },
+  };
+
   return (
     <div className="flex min-h-screen flex-col bg-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(locationsSchema) }}
+      />
       <Navbar />
 
       <main className="flex-1">
@@ -109,6 +139,9 @@ const LocationsPage = () => {
 
           <div className="container relative z-10 mx-auto px-4 md:px-8">
             <div className="max-w-4xl mx-auto flex flex-col items-center">
+              <h1 className="sr-only">
+                Shoe Cleaning Service Locations in Los Angeles and Orange County
+              </h1>
               {/* The "Laboratory-grade" Search Bar */}
               <motion.div
                 initial={{ opacity: 0, scale: 0.98 }}

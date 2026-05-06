@@ -57,6 +57,9 @@ const Hero = () => {
             transition={{ duration: 1, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
             className="mb-8 md:mb-10 font-display font-black leading-[0.95] tracking-tighter text-slate-900 text-center md:text-left drop-shadow-sm uppercase"
           >
+            <span className="sr-only">
+              Professional Shoe Cleaning in Los Angeles and Orange County
+            </span>
             <span className="md:hidden text-[14vw]">
               Beyond <br />
               <span className="text-pure-blue">Clean.</span>

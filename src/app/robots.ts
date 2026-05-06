@@ -5,7 +5,15 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: '*',
       allow: '/',
-      disallow: ['/dashboard/', '/admin/'],
+      disallow: [
+        '/dashboard',
+        '/dashboard/',
+        '/admin/',
+        '/login',
+        '/signup',
+        '/forgot-password',
+        '/reset-password',
+      ],
     },
     sitemap: 'https://rumihauslab.com/sitemap.xml',
   };

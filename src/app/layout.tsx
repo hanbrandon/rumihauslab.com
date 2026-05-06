@@ -6,6 +6,9 @@ export const metadata = {
   title: 'RumiHaus Lab | Premium Shoe Cleaning & Care',
   description:
     'Expert shoe and sneaker cleaning services in Los Angeles and Orange County. Quality care and deep cleaning for all your favorite footwear.',
+  alternates: {
+    canonical: 'https://rumihauslab.com',
+  },
   openGraph: {
     title: 'RumiHaus Lab | Premium Shoe Cleaning & Care',
     description:
@@ -35,8 +38,63 @@ export const metadata = {
 };
 
 const RootLayout = ({ children }: { children: ReactNode }) => {
+  const businessSchema = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'LocalBusiness',
+        '@id': 'https://rumihauslab.com/#business',
+        name: 'RumiHaus Lab',
+        url: 'https://rumihauslab.com',
+        image: 'https://rumihauslab.com/og-image.png',
+        telephone: '+1-714-732-1810',
+        priceRange: '$$',
+        description:
+          'Professional shoe and sneaker cleaning network serving Los Angeles and Orange County.',
+        address: {
+          '@type': 'PostalAddress',
+          addressRegion: 'CA',
+          addressCountry: 'US',
+        },
+        areaServed: [
+          {
+            '@type': 'AdministrativeArea',
+            name: 'Los Angeles County',
+          },
+          {
+            '@type': 'AdministrativeArea',
+            name: 'Orange County',
+          },
+        ],
+        makesOffer: {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Professional Shoe and Sneaker Cleaning',
+            serviceType: 'Shoe cleaning and restoration',
+          },
+        },
+      },
+      {
+        '@type': 'WebSite',
+        '@id': 'https://rumihauslab.com/#website',
+        name: 'RumiHaus Lab',
+        url: 'https://rumihauslab.com',
+        publisher: {
+          '@id': 'https://rumihauslab.com/#business',
+        },
+      },
+    ],
+  };
+
   return (
     <html lang="en">
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(businessSchema) }}
+        />
+      </head>
       <body className="font-sans bg-white text-gray-900 antialiased">{children}</body>
     </html>
   );
