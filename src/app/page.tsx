@@ -2,6 +2,7 @@ import Navbar from '../components/layout/Navbar';
 import Hero from '../components/sections/Hero';
 import Services from '../components/sections/Services';
 import Showcase from '../components/sections/Showcase';
+import Pricing from '../components/sections/Pricing';
 import HowItWorks from '../components/sections/HowItWorks';
 import Footer from '../components/layout/Footer';
 
@@ -13,6 +14,7 @@ const HomePage = () => {
         <Hero />
         <Services />
         <Showcase />
+        <Pricing />
         <HowItWorks />
       </main>
       <Footer />

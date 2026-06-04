@@ -19,3 +19,13 @@ export interface ServiceOffer {
   description: string;
   icon: string;
 }
+
+export interface PricingPlan {
+  id: string;
+  title: string;
+  price: number;
+  description: string;
+  features: string[];
+  image: string;
+  popular?: boolean;
+}

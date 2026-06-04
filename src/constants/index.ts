@@ -1,4 +1,4 @@
-import { ServiceOffer, ServiceStation } from '../types';
+import { ServiceOffer, ServiceStation, PricingPlan } from '../types';
 
 export const SERVICES: ServiceOffer[] = [
   {
@@ -60,5 +60,36 @@ export const STATIONS: ServiceStation[] = [
     location: 'Los Angeles County',
     rating: 4.8,
     services: ['Basic Cleaning', 'Stain Removal', 'Odor Treatment'],
+  },
+];
+
+export const PRICING_PLANS: PricingPlan[] = [
+  {
+    id: 'basic-clean',
+    title: 'Basic Clean',
+    price: 35,
+    description: 'Essential cleaning for everyday freshness.',
+    image: '/pricing-basic.png',
+    features: [
+      'Exterior wipe & brush',
+      'Lace cleaning',
+      'Light stain treatment',
+      '2-day turnaround',
+    ],
+  },
+  {
+    id: 'premium-care',
+    title: 'Premium Care',
+    price: 49,
+    description: 'Deep cleaning and restoration for like-new results.',
+    image: '/pricing-premium.png',
+    features: [
+      'Full interior & exterior clean',
+      'Deep stain removal',
+      'Deodorizing treatment',
+      'Sole whitening',
+      '3-day turnaround',
+    ],
+    popular: true,
   },
 ];

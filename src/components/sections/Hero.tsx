@@ -40,7 +40,7 @@ const Hero = () => {
       </div>
 
       <div className="container relative z-10 mx-auto px-4 md:px-8">
-        <div className="max-w-4xl mx-auto text-center md:text-left flex flex-col items-center md:items-start">
+        <div className="mx-auto text-center md:text-left flex flex-col items-center md:items-start">
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
