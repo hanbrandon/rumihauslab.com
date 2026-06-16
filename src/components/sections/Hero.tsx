@@ -57,17 +57,31 @@ const Hero = () => {
             transition={{ duration: 1, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
             className="mb-8 md:mb-10 font-display font-black leading-[0.95] tracking-tighter text-slate-900 text-center md:text-left drop-shadow-sm uppercase"
           >
-            <span className="sr-only">
-              Professional Shoe Cleaning in Los Angeles and Orange County
-            </span>
-            <span className="md:hidden text-[14vw]">
-              Beyond <br />
-              <span className="text-pure-blue">Clean.</span>
-            </span>
-            <span className="hidden md:block md:text-7xl lg:text-8xl xl:text-[120px]">
-              Not Just <span className="text-pure-blue">Clean.</span>
-              <br />
-              Transformed.
+            <span className="relative inline-block">
+              <span className="sr-only">
+                Professional Shoe Cleaning in Los Angeles and Orange County
+              </span>
+              <span className="relative z-10 md:hidden text-[14vw]">
+                Beyond <br />
+                <span className="text-pure-blue">Clean.</span>
+              </span>
+              <span className="relative z-10 hidden md:block md:text-7xl lg:text-8xl xl:text-[120px]">
+                Not Just <span className="text-pure-blue">Clean.</span>
+                <br />
+                Transformed.
+              </span>
+
+              {/* Stamp Badge */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.3, rotate: -45 }}
+                animate={{ opacity: 1, scale: 1, rotate: -12 }}
+                transition={{ type: 'spring', damping: 12, stiffness: 100, delay: 0.5 }}
+                className="absolute -top-12 -right-8 md:-top-16 md:-right-24 z-0 md:z-20 w-20 h-20 md:w-28 md:h-28 rounded-full border-4 border-dashed border-pure-blue bg-white/95 backdrop-blur-sm shadow-xl flex flex-col items-center justify-center text-center font-black uppercase select-none pointer-events-none"
+              >
+                <span className="text-[8px] md:text-[10px] text-slate-500 font-extrabold tracking-wider leading-none">Starting</span>
+                <span className="text-xl md:text-3xl text-pure-blue font-black tracking-tight leading-none my-0.5">$35</span>
+                <span className="text-[7px] md:text-[8px] text-pure-blue font-bold tracking-widest leading-none">Care</span>
+              </motion.div>
             </span>
           </motion.h1>
 
